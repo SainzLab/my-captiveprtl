@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Akses Terbatas — Sainzlab@5G | Sainzlab</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #020817;
+      --muted: #f8fafc;
+      --muted-fg: #64748b;
+      --card: rgba(255, 255, 255, 0.82);
+      --border: #e2e8f0;
+      --border-subtle: rgba(226, 232, 240, 0.55);
+      --sainzlab: #f5ba13;
+      --btn-bg: #18181b;
+      --btn-bg-hover: #27272a;
+      --btn-fg: #ffffff;
+      --toggle-bg: rgba(255, 255, 255, 0.9);
+      --toggle-hover: #f1f5f9;
+      --toggle-border: rgba(226, 232, 240, 0.85);
+      --glow: radial-gradient(ellipse 380px 240px at 50% -30px, rgba(245, 186, 19, 0.13), transparent 72%);
+    }
+
+    html.dark {
+      --bg: #020817;
+      --fg: #f8fafc;
+      --muted: rgba(30, 41, 59, 0.45);
+      --muted-fg: #94a3b8;
+      --card: rgba(15, 23, 42, 0.55);
+      --border: #1e293b;
+      --border-subtle: rgba(30, 41, 59, 0.65);
+      --sainzlab: #f5ba13;
+      --btn-bg: #f5ba13;
+      --btn-bg-hover: #fad86b;
+      --btn-fg: #09090b;
+      --toggle-bg: rgba(2, 8, 23, 0.85);
+      --toggle-hover: #1e293b;
+      --toggle-border: rgba(30, 41, 59, 0.95);
+      --glow: radial-gradient(ellipse 380px 240px at 50% -30px, rgba(245, 186, 19, 0.08), transparent 72%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: var(--glow);
+      background-repeat: no-repeat;
+      overflow-x: hidden;
+    }
+
+    /* Header Navigation (Sainzlab Identity) */
+    .header {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .logo-dark {
+      display: none;
+    }
+
+    html.dark .logo-light {
+      display: none;
+    }
+
+    html.dark .logo-dark {
+      display: block;
+    }
+
+    /* Theme Toggler (Circular Moon / Golden Sun) */
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid var(--toggle-border);
+      background-color: var(--toggle-bg);
+      color: #27272a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--toggle-hover);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-sun {
+      display: none;
+      color: var(--sainzlab);
+    }
+
+    .icon-moon {
+      display: inline-flex;
+      color: #27272a;
+    }
+
+    html.dark .icon-sun {
+      display: inline-flex;
+    }
+
+    html.dark .icon-moon {
+      display: none;
+    }
+
+    /* Main Content Area */
+    .main {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 36px 20px 40px;
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      z-index: 1;
+    }
+
+    /* Headline & Subtitle */
+    .title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--fg);
+      margin-bottom: 12px;
+    }
+
+    .description {
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--muted-fg);
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .description strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    /* Compact Whitelist Steps & Admin Contact */
+    .info-panel {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto 22px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-align: left;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted-fg);
+    }
+
+    .step strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background-color: var(--muted);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .contact-bar {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    .contact-label {
+      color: var(--muted-fg);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .contact-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      color: var(--fg);
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    /* Primary Button (Zinc-900 in Light Mode, Sainzlab Gold #F5BA13 in Dark Mode) */
+    .actions {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 8px;
+      background-color: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-bg-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-icon {
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: 12px;
+      color: var(--muted-fg);
+    }
+
+    @media (min-width: 640px) {
+      .header, .footer {
+        padding: 22px 40px;
+      }
+      .brand-logo {
+        height: 32px;
+      }
+      .title {
+        font-size: 52px;
+      }
+      .description {
+        font-size: 17px;
+      }
+      .btn-primary {
+        width: auto;
+        min-width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header Navigation -->
+    <header class="header">
+      <a href="/" class="brand-link" aria-label="Sainzlab">
+        <img
+          src="/sainzlab-logo.png"
+          alt="Sainzlab"
+          width="126"
+          height="29"
+          class="brand-logo logo-light"
+        >
+        <img
+          src="/sainzlab-logo-dark.png"
+          alt="Sainzlab"
+          width="126"
+          height="29"
+          class="brand-logo logo-dark"
+        >
+      </a>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        class="theme-btn"
+        aria-label="Ganti tema tampilan"
+        title="Ganti Tema"
+      >
+        <span class="icon-moon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+        <span class="icon-sun" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="hero">
+        <h1 class="title">Akses Terbatas</h1>
+
+        <p class="description">
+          Perangkat Anda terhubung ke Wi-Fi tamu <strong>Sainzlab@5G</strong>, namun akses internet penuh memerlukan persetujuan dari administrator.
+        </p>
+
+        <!-- Whitelist Instructions & Admin Contact -->
+        <div class="info-panel">
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <span><strong>Hubungi admin jaringan</strong> secara langsung atau melalui kontak yang tertera di bawah.</span>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <span><strong>Sebutkan Nama Perangkat</strong> / alamat MAC Wi-Fi Anda <em>(nonaktifkan Private/Randomized MAC)</em>.</span>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <span><strong>Muat ulang koneksi</strong> dengan menekan tombol di bawah setelah disetujui admin.</span>
+            </li>
+          </ol>
+
+          <!-- EDIT INFO KONTAK ADMIN DI SINI -->
+          <div class="contact-bar">
+            <span class="contact-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Kontak Admin
+            </span>
+            <span class="contact-value">admin@sainzcloud.my.id</span>
+          </div>
+          <!-- AKHIR INFO KONTAK ADMIN -->
+        </div>
+
+        <!-- Primary CTA -->
+        <div class="actions">
+          <a href="/" class="btn-primary">
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span>Cek Ulang Koneksi</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy;2026 Sainzcloud | Muhammad Fazli M</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+
+      btn.addEventListener('click', function () {
+        var root = document.documentElement;
+        var willBeDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', willBeDark);
+        try {
+          localStorage.setItem('theme', willBeDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
